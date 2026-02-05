@@ -1,0 +1,600 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<style>
+/* Enhanced Hero Hover Effects */
+.hero-enhanced {
+  position: relative;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  background-size: 400% 400%;
+  animation: gradientShift 8s ease infinite;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.hero-enhanced::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: radial-gradient(circle at 50% 50%, rgba(255,255,255,0.1) 0%, transparent 50%);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+
+.hero-enhanced:hover::before {
+  opacity: 1;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+.hero-enhanced:hover {
+  transform: scale(1.02);
+  box-shadow: 
+    0 20px 40px rgba(79, 70, 229, 0.4),
+    0 0 80px rgba(139, 92, 246, 0.3),
+    inset 0 0 120px rgba(255, 255, 255, 0.1);
+  background: linear-gradient(135deg, #3b82f6, #8b5cf6, #ec4899, #f59e0b);
+  background-size: 600% 600%;
+}
+
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  25% { background-position: 100% 50%; }
+  50% { background-position: 100% 100%; }
+  75% { background-position: 0% 100%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 0.7; }
+}
+
+.hero-title {
+  transition: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  display: inline-block;
+  position: relative;
+}
+
+.hero-enhanced:hover .hero-title {
+  transform: scale(1.1) translateY(-10px);
+  color: #fbbf24;
+  text-shadow: 
+    0 0 20px rgba(251, 191, 36, 0.8),
+    0 0 40px rgba(251, 191, 36, 0.6),
+    0 0 80px rgba(251, 191, 36, 0.4);
+  letter-spacing: 2px;
+}
+
+.hero-title .letter {
+  display: inline-block;
+  transition: transform 0.3s ease;
+}
+
+.hero-enhanced:hover .hero-title .letter {
+  animation: bounce 0.6s ease;
+}
+
+.hero-enhanced:hover .hero-title .letter:nth-child(1) { animation-delay: 0.1s; }
+.hero-enhanced:hover .hero-title .letter:nth-child(2) { animation-delay: 0.2s; }
+.hero-enhanced:hover .hero-title .letter:nth-child(3) { animation-delay: 0.3s; }
+.hero-enhanced:hover .hero-title .letter:nth-child(4) { animation-delay: 0.4s; }
+.hero-enhanced:hover .hero-title .letter:nth-child(5) { animation-delay: 0.5s; }
+.hero-enhanced:hover .hero-title .letter:nth-child(6) { animation-delay: 0.6s; }
+.hero-enhanced:hover .hero-title .letter:nth-child(7) { animation-delay: 0.7s; }
+.hero-enhanced:hover .hero-title .letter:nth-child(8) { animation-delay: 0.8s; }
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-20px); }
+}
+
+.hero-subtitle {
+  transition: all 0.4s ease;
+  opacity: 0.9;
+}
+
+.hero-enhanced:hover .hero-subtitle {
+  opacity: 1;
+  transform: translateY(-5px);
+  color: #e0e7ff;
+  text-shadow: 0 0 15px rgba(224, 231, 255, 0.5);
+}
+
+.particle {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: white;
+  border-radius: 50%;
+  opacity: 0;
+  animation: float 6s linear infinite;
+}
+
+.hero-enhanced:hover .particle {
+  opacity: 0.8;
+}
+
+@keyframes float {
+  0% {
+    transform: translateY(100vh) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.8;
+  }
+  90% {
+    opacity: 0.8;
+  }
+  100% {
+    transform: translateY(-100px) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+.svg-button {
+  transition: all 0.3s ease;
+  background: none;
+  border: none;
+  padding: 20px;
+  border-radius: 15px;
+  position: relative;
+  z-index: 10;
+}
+
+.hero-enhanced:hover .svg-button {
+  transform: scale(1.15) rotate(5deg);
+  background: rgba(255, 255, 255, 0.2);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.svg-button .layer {
+  transition: all 0.3s ease;
+}
+
+.hero-enhanced:hover .svg-button .cls-1 {
+  fill: #fbbf24 !important;
+}
+
+.hero-enhanced:hover .svg-button .cls-2 {
+  fill: #f59e0b !important;
+}
+
+.svg-button p {
+  color: white;
+  font-weight: 600;
+  margin: 0;
+  transition: all 0.3s ease;
+}
+
+.hero-enhanced:hover .svg-button p {
+  color: #fbbf24;
+  text-shadow: 0 0 15px rgba(251, 191, 36, 0.8);
+  transform: scale(1.1);
+}
+
+.ripple {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.3);
+  transform: scale(0);
+  animation: ripple-animation 0.6s linear;
+  pointer-events: none;
+}
+
+@keyframes ripple-animation {
+  to {
+    transform: scale(4);
+    opacity: 0;
+  }
+}
+
+/* HTMX LOADING STYLES */
+.htmx-indicator {
+    display: none;
+}
+.htmx-request .htmx-indicator {
+    display: flex;
+}
+.htmx-request.htmx-indicator {
+    display: flex;
+}
+</style>
+
+<div class="hero hero-enhanced bg-gradient-to-r from-blue-500 to-purple-600 text-white mb-6" onclick="createRipple(event)">
+  <div class="particle" style="left: 10%; animation-delay: 0s;"></div>
+  <div class="particle" style="left: 20%; animation-delay: 1s;"></div>
+  <div class="particle" style="left: 30%; animation-delay: 2s;"></div>
+  <div class="particle" style="left: 40%; animation-delay: 3s;"></div>
+  <div class="particle" style="left: 50%; animation-delay: 4s;"></div>
+  <div class="particle" style="left: 60%; animation-delay: 5s;"></div>
+  <div class="particle" style="left: 70%; animation-delay: 0.5s;"></div>
+  <div class="particle" style="left: 80%; animation-delay: 1.5s;"></div>
+  <div class="particle" style="left: 90%; animation-delay: 2.5s;"></div>
+
+  <div class="hero-content text-center relative z-10">
+    <div class="max-w-md">
+      <h1 class="mb-5 text-5xl font-bold tracking-wide hero-title">
+        <span class="letter">C</span><span class="letter">H</span><span class="letter">E</span><span class="letter">M</span><span class="letter">C</span><span class="letter">O</span><span class="letter">R</span><span class="letter">E</span>
+      </h1>
+      <p class="mb-5 hero-subtitle">Explore all 118 elements with comprehensive data, analyze bonds, and learn chemistry!</p>
+      
+      <button onclick="exploreElements()" class="svg-button">
+        <svg class="layer w-20 h-24 mx-auto" viewBox="0 0 734.93 1135.91" xmlns="http://www.w3.org/2000/svg">
+          <defs></defs>
+          <path class="cls-1" d="M1.25,0V1128.28c0,6.54,0,6.54,6.52,6.54H734.91c-.22.31.5,1-.5,1h-4q-362.83,0-725.67.09c-3.75,0-4.59-.84-4.59-4.59Q.32,567.92.37,4.52C.37,3-.83,1.11,1.25,0Z" transform="translate(-0.03)" fill="#4f46e5"/>
+          <path class="cls-2" d="M574.37,543.4C572.14,538,570,533,568,527.89c-1.14-3-2.79-4-6.06-3.28Q496.49,538.92,431,553.08a54.57,54.57,0,0,1-11.8,1.44c-32.76,0-65.53-.14-98.29.08-11.5.08-22.34-3.17-33.35-5.51q-56.28-12-112.46-24.4c-3.3-.72-5.2-.1-6.33,3.41-1.38,4.25-3.45,8.28-5.11,12.45-.86,2.15-1.56,3.07-3.65.89-4.83-5-9.93-9.84-14.8-14.84-2.73-2.8-3.53-6-2.52-10.07,3.57-14.17,7.83-28.17,9.67-42.76,1.11-8.78-.19-17.35-1.64-25.8-8.61-50.48-8.6-101.37-7.77-152.31.1-6.66.05-13.31.16-20a20.72,20.72,0,0,1,6.95-15.86c12.77-11.66,24.95-24,37.83-35.52,18.35-16.44,41-24.25,64.27-30.4,6.74-1.78,13.58-3.22,20.26-5.19,3.54-1,4.65.08,5.18,3.44,3.27,20.68,6.3,41.41,10.13,62,5,27.12,7.13,54.74,13.88,81.56a148.51,148.51,0,0,0,7.12,21.25c3.17,7.55,8.37,12.17,17,12.18,25,0,49.89.19,74.84.27,3.32,0,6.65-.09,10-.14,9.11-.15,14.71-4.94,18-13.21a179.88,179.88,0,0,0,10.88-40.85c5.45-38,12.37-75.77,18.43-113.68.55-3.44,1-6.9,1.56-10.35.3-2,.65-3.52,3.42-2.79,25.52,6.72,51.55,11.89,74.15,26.77,10.09,6.64,18.41,15.26,27.17,23.4,7.8,7.25,15.4,14.71,23.25,21.89a17.4,17.4,0,0,1,6.09,13.16c.47,49.06,3.21,98.17-4.15,147-2,13.3-3.43,26.7-5,40.07-1.52,12.87,2.26,25.06,5.18,37.33q2.31,9.7,4.82,19.36c.72,2.77.58,5.46-1.39,7.49C587,531.05,580.82,537,574.37,543.4Z" transform="translate(-0.03)" fill="#a78bfa"/>
+          <path class="cls-2" d="M278.88,806.78a13.6,13.6,0,0,0-9,9.92c-1.7,6.51-5.84,11.48-9.91,16.53-1,1.17-1.66,2-3.19.84C249.22,828.43,240.7,824,235,816c-3.43-4.85-6.24-10-6.45-16-1.18-33.61-15.46-62-34.05-89-19-27.67-37.83-55.51-54.92-84.45-6-10.12-10.47-20.73-12.25-32.42-.82-5.44.66-10.6,1.64-15.79,2.69-14.21,5.56-28.38,8.4-42.56a39.65,39.65,0,0,1,1.29-4l22.82,22.27c3.69,3.61,7.73,6.93,10.94,10.93,7.85,9.79,18.38,14,30.25,16.5,16.17,3.38,32.24,5.61,48.91,4.24,12.73-1,25.53-1.34,38.19-3.27a56,56,0,0,0,10.56-2.84,11.6,11.6,0,0,0,7.93-8.12c2.06-6.7,4.29-8.17,11.27-8.18q48.9-.09,97.8,0c7.09,0,9.08,1.33,11.11,8.2,1.92,6.5,7.11,8.44,12.63,9.86,8.39,2.15,17.07,2.71,25.65,3.52,27.51,2.6,54.76,1.93,81.27-7.19a22.34,22.34,0,0,0,8.78-5.37c12.67-12.5,25.46-24.88,38.13-37.38,2.6-2.57,3.75-3.23,4.59,1.31,2.62,14.22,5.58,28.38,8.53,42.53,3.43,16.49-1.25,31.21-9.45,45.27-14.92,25.58-31.53,50.07-47.88,74.74-10.54,15.92-22.09,31.24-30,48.82a138.26,138.26,0,0,0-12.27,50.08c-.51,10.61-5.56,18.68-13.21,25.31-4.38,3.79-9.41,6.83-14,10.34-1.92,1.45-3.22,1.76-4.86-.48-3.62-5-7.73-9.55-9.26-15.79A13.83,13.83,0,0,0,458.3,807c-1.67-1.43-3.68-1.3-5.68-1.3H283.53C281.91,805.67,280.16,805.28,278.88,806.78Z" transform="translate(-0.03)" fill="#6366f1"/>
+          <path class="cls-2" d="M441.92,825.09c9.25,1.71,15.53,8,21.52,14.45,4.61,5,8.92,10.31,13.09,15.69,2,2.55,3.17,2.4,5.3.21,9.4-9.65,18.95-19.15,28.46-28.69,1.16-1.16,2.41-2.23,4.26-3.92,2.32,9.92,4.51,19.22,6.68,28.53,1.24,5.35,2.31,10.73,3.7,16,.85,3.22,.35,5.56-2.25,8q-17.59,16.23-34.86,32.84c-2.58,2.47-4.79,2.5-7.39.41-6.87-5.51-14.19-10.55-20.53-16.62-8.62-8.25-18.83-11.37-30.29-11.9-4.48-.21-9-.93-13.42-.9-7.39,0-14.25-.91-19.23-7.16a2.31,2.31,0,0,0-.39-.31c-14.91-11.24-46.73-9.55-60.08,3.42-3.24,3.15-7,3.47-11,3.78-10.43.79-20.92.93-31.24,3a25,25,0,0,0-11.1,5.29c-8.81,7.08-17.72,14-26.51,21.14-3,2.4-5.14,2.34-8-.48q-16.67-16.14-33.83-31.75c-2.93-2.67-3.88-5.2-2.9-9.14,3.27-13.22,6.14-26.54,9.31-39.79.3-1.29,0-3.4,1.76-3.73,1.37-.25,2.1,1.42,3,2.34,9.58,9.71,19.21,19.37,28.64,29.22,2.48,2.6,3.89,2.54,6.12-.23,5.73-7.12,11.16-14.51,18-20.66,4.62-4.16,9.57-7.73,15.84-9,1.39-.84,2.92-.47,4.39-.47H437.46C439,824.66,440.51,824.38,441.92,825.09Z" transform="translate(-0.03)" fill="#8b5cf6"/>
+        </svg>
+        <p>Start Exploring</p>
+      </button>
+    </div>
+  </div>
+</div>
+
+<div class="grid lg:grid-cols-2 gap-6">
+  <section class="card bg-base-100 shadow-xl">
+    <div class="card-body">
+      <h2 class="card-title">🔬 Element Explorer</h2>
+      
+      <div class="join mb-2">
+        <input id="el-symbol" type="text" placeholder="Symbol (e.g., Au, Ag)" class="input input-bordered join-item" />
+        <button
+          class="btn btn-primary join-item"
+          hx-get="/ui/element"
+          hx-target="#element-result"
+          hx-vals='js:{symbol: document.getElementById("el-symbol").value}'
+          >
+          By Symbol
+        </button>
+      </div>
+      
+      <div class="join mb-2">
+        <input id="el-name" type="text" placeholder="Name (e.g., Gold, Silver)" class="input input-bordered join-item" />
+        <button
+          class="btn btn-secondary join-item"
+          hx-get="/ui/element-by-name"
+          hx-target="#element-result"
+          hx-vals='js:{name: document.getElementById("el-name").value}'
+          >
+          By Name
+        </button>
+      </div>
+      
+      <button
+        class="btn btn-accent btn-outline btn-sm mb-3"
+        hx-get="/ui/random-element"
+        hx-target="#element-result"
+        >
+        🎲 Random Element
+      </button>
+      
+      <div id="element-result" class="mt-3"></div>
+    </div>
+  </section>
+
+  <section class="card bg-base-100 shadow-xl">
+    <div class="card-body">
+      <h2 class="card-title">⚛️ Valency & Oxidation States</h2>
+      <div class="join">
+        <input id="val-symbol" type="text" placeholder="Symbol (e.g., Mn, Cr)" class="input input-bordered join-item" />
+        <button
+          class="btn btn-secondary join-item"
+          hx-get="/ui/valency"
+          hx-target="#valency-result"
+          hx-vals='js:{symbol: document.getElementById("val-symbol").value}'
+          >
+          Analyze
+        </button>
+      </div>
+      <div id="valency-result" class="mt-3"></div>
+    </div>
+  </section>
+
+  <section class="card bg-base-100 shadow-xl">
+    <div class="card-body">
+      <h2 class="card-title">🔗 Enhanced Bond Analysis</h2>
+      <form hx-post="/ui/bond" hx-target="#bond-result" class="grid gap-2 sm:grid-cols-3">
+        <input name="element1" type="text" placeholder="Element 1 (e.g., Na)" class="input input-bordered" />
+        <input name="element2" type="text" placeholder="Element 2 (e.g., F)" class="input input-bordered" />
+        <button class="btn btn-accent">Analyze Bond</button>
+      </form>
+      <div id="bond-result" class="mt-3"></div>
+    </div>
+  </section>
+
+  <section class="card bg-base-100 shadow-xl">
+    <div class="card-body">
+      <h2 class="card-title">🧪 Isomerism Analysis</h2>
+      <form hx-post="/ui/isomerism" hx-target="#isomerism-result" class="join">
+        <input name="compound" type="text" placeholder="Compound (e.g., 2-butene)" class="input input-bordered join-item" />
+        <button class="btn btn-info join-item">Classify</button>
+      </form>
+      <div id="isomerism-result" class="mt-3"></div>
+    </div>
+  </section>
+
+  <section class="card bg-base-100 shadow-xl lg:col-span-2">
+    <div class="card-body">
+      <h2 class="card-title">⚗️ Chemical Reactions</h2>
+      <div class="join w-full">
+        <input id="rxn-q" type="text" placeholder="Search reactions (e.g., sodium water, acid base)" class="input input-bordered join-item w-full" />
+        <button
+          class="btn btn-warning join-item"
+          hx-get="/ui/reaction"
+          hx-target="#reaction-result"
+          hx-vals='js:{q: document.getElementById("rxn-q").value}'
+          >
+          Find Reaction
+        </button>
+      </div>
+      <div id="reaction-result" class="mt-3">
+        </div>
+    </div>
+  </section>
+</div>
+
+<div class="grid lg:grid-cols-1 gap-6 mt-6">
+    <div class="card bg-base-100 shadow-xl">
+        <div class="card-body">
+            <h3 class="card-title">🤖 AI Chemistry Assistant</h3>
+            
+            <div class="form-control">
+                <input id="question-input" 
+                       name="question"
+                       type="text" 
+                       placeholder="Ask a chemistry question..." 
+                       class="input input-bordered">
+                <button id="ask-btn" 
+                        class="btn btn-primary mt-2"
+                        hx-post="/ai/gemini-ask"
+                        hx-target="#ai-response"
+                        hx-include="#question-input"
+                        hx-indicator="#ai-loading"
+                        hx-swap="innerHTML">
+                    Ask Question
+                </button>
+            </div>
+            
+            <div id="ai-loading" class="htmx-indicator mt-4">
+                <div class="alert alert-info">
+                    <span class="loading loading-spinner"></span>
+                    AI is processing your question...
+                </div>
+            </div>
+            
+            <div id="ai-response" class="mt-4 prose max-w-none"></div>
+        </div>
+    </div>
+</div>
+
+<section class="stats shadow w-full mt-6">
+  <div class="stat">
+    <div class="stat-title">Elements Available</div>
+    <div class="stat-value">118</div>
+    <div class="stat-desc">Complete Periodic Table</div>
+  </div>
+  <div class="stat">
+    <div class="stat-title">Properties</div>
+    <div class="stat-value">25+</div>
+    <div class="stat-desc">Per element</div>
+  </div>
+  <div class="stat">
+    <div class="stat-title">AI Features</div>
+    <div class="stat-value">FREE</div>
+    <div class="stat-desc">Powered by Gemini</div>
+  </div>
+  <div class="stat">
+    <div class="stat-title">Data Source</div>
+    <div class="stat-value">Open</div>
+    <div class="stat-desc">Wikipedia & Research</div>
+  </div>
+</section>
+
+<script>
+// Non-HTMX JavaScript for hero section and keyboard shortcuts
+function createRipple(event) {
+  const button = event.currentTarget;
+  const circle = document.createElement("span");
+  const diameter = Math.max(button.clientWidth, button.clientHeight);
+  const radius = diameter / 2;
+
+  circle.style.width = circle.style.height = `${diameter}px`;
+  // use bounding rect to calculate offset accurately across scrolling
+  const rect = button.getBoundingClientRect();
+  circle.style.left = `${event.clientX - rect.left - radius}px`;
+  circle.style.top = `${event.clientY - rect.top - radius}px`;
+  circle.classList.add("ripple");
+
+  const ripple = button.getElementsByClassName("ripple")[0];
+  if (ripple) {
+    ripple.remove();
+  }
+
+  button.appendChild(circle);
+}
+
+function exploreElements() {
+  const elementSection = document.querySelector('#element-result').closest('.card');
+  if (elementSection) {
+    elementSection.scrollIntoView({ 
+      behavior: 'smooth',
+      block: 'center'
+    });
+  }
+  
+  setTimeout(() => {
+    const symbolInput = document.getElementById('el-symbol');
+    if (symbolInput) {
+      symbolInput.focus();
+      symbolInput.placeholder = "Try 'Au' for Gold or 'H' for Hydrogen";
+    }
+  }, 1000);
+  
+  setTimeout(() => {
+    const resultDiv = document.getElementById('element-result');
+    if (resultDiv && !resultDiv.innerHTML.trim()) {
+      resultDiv.innerHTML = `
+        <div class="alert alert-info animate-pulse">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24" class="stroke-current shrink-0 w-6 h-6"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+          <div>
+            <h3 class="font-bold">🎉 Welcome to CHEMCORE!</h3>
+            <div class="text-xs">Enter an element symbol (like Au, Ag, H, C, O, Fe) or name to explore its properties, images, and data.</div>
+          </div>
+        </div>
+      `;
+    }
+  }, 1200);
+}
+
+document.addEventListener('keydown', function(event) {
+  if (event.key === 'e' || event.key === 'E') {
+    if (!event.target.matches('input, textarea')) {
+      event.preventDefault();
+      document.getElementById('el-symbol').focus();
+    }
+  }
+  
+  if (event.key === 'r' || event.key === 'R') {
+    if (!event.target.matches('input, textarea')) {
+      event.preventDefault();
+      const randomBtn = document.querySelector('button[hx-get="/ui/random-element"]');
+      if (randomBtn) randomBtn.click();
+    }
+  }
+
+  // Updated selector for the new AI input
+  if (event.key === 'a' || event.key === 'A') {
+    if (!event.target.matches('input, textarea')) {
+      event.preventDefault();
+      const aiInput = document.getElementById('question-input');
+      if (aiInput) aiInput.focus();
+    }
+  }
+});
+
+/*
+  Improved AI filter implementation (client-side):
+  - Intercepts HTMX requests targeting #ai-response
+  - Checks the question text for chemistry keywords or formula patterns
+  - Prevents the request and shows a helpful message if the question is off-topic
+
+  IMPORTANT: Client-side checks are only UX protection.
+  Enforce the same filter on the server (FastAPI) to guarantee non-chemistry questions are never forwarded to the AI provider.
+*/
+
+const CHEMISTRY_KEYWORDS = [
+  'atom','molecule','reaction','element','periodic','valency','valence','oxidation','oxidation state',
+  'reduction','acid','base','ph','titration','molarity','mole','stoichiometry','equation','bond','ionic',
+  'covalent','metallic','isotope','proton','neutron','electron','orbital','hybridization','enthalpy','entropy',
+  'kinetic','kinetics','thermodynamics','catalyst','equilibrium','lewis','resonance','polymer','organic','inorganic',
+  'solubility','precipitation','aqueous','solvent','solute','oxidation-reduction','redox','synthesis','decomposition',
+  'combustion','acidic','basic','buffer','nmr','ir','uv','mass spectrometry','spectroscopy','enthalpy change',
+  // Added chemistry words that were previously missing
+  'isomer','isomerism','stereochemistry','stereoisomer','optical','geometric','cis','trans','conformational',
+  'constitutional','tautomer','chirality','chiral','racemic'
+];
+
+// whitelist of known hx targets for showing loader (prevents accidental DOM overwrites)
+const HTMX_LOADER_WHITELIST = [
+  'element-result','valency-result','bond-result','isomerism-result','reaction-result','ai-response'
+];
+
+function isChemistryQuestion(text) {
+  if (!text) return false;
+  const normalized = text.toLowerCase();
+
+  // 1) keyword substring check (covers simple forms like "isomerism", "what is isomerism")
+  for (const kw of CHEMISTRY_KEYWORDS) {
+    if (normalized.includes(kw)) return true;
+  }
+
+  // 2) whole-word check for safety (so we don't match english words accidentally)
+  const escaped = CHEMISTRY_KEYWORDS.map(k => k.replace(/[-/\\^$*+?.()|[\]{}]/g, '\\$&'));
+  const wholeWordRe = new RegExp('\\b(' + escaped.join('|') + ')\\b', 'i');
+  if (wholeWordRe.test(text)) return true;
+
+  // 3) chemical formula pattern like H2O, C6H6, C2H5OH, Fe2O3 (look for element letters followed by digits)
+  const formulaRe = /(?:\b[A-Z][a-z]?\d+)/;
+  if (formulaRe.test(text)) return true;
+
+  // 4) common element symbol detection (short 1-2 letter symbols). Keep limited to avoid false positives.
+  const symbolsRe = /\b(?:H|He|Li|Be|B|C|N|O|F|Ne|Na|Mg|Al|Si|P|S|Cl|Ar|K|Ca|Sc|Ti|V|Cr|Mn|Fe|Co|Ni|Cu|Zn|Ag|Au|Pb|Sn|Pt|Hg|I|Br)\b/i;
+  if (symbolsRe.test(text)) return true;
+
+  return false;
+}
+
+// Intercept HTMX requests and block non-chemistry questions for the AI endpoint
+document.body.addEventListener('htmx:beforeRequest', function(evt) {
+    try {
+        const target = evt.detail.target; // the element that will receive the response
+
+        // If the request will fill one of our known update targets, show loader (except AI uses its own indicator)
+        if (target && HTMX_LOADER_WHITELIST.includes(target.id) && target.id !== 'ai-response') {
+            target.innerHTML = `
+              <div class="flex items-center justify-center p-4">
+                <span class="loading loading-spinner loading-md"></span>
+                <span class="ml-2">Loading...</span>
+              </div>
+            `;
+        }
+
+        // For AI endpoint specifically: validate the question before sending
+        if (target && target.id === 'ai-response') {
+            const qEl = document.getElementById('question-input');
+            const q = qEl ? qEl.value.trim() : '';
+
+            if (!q) {
+                target.innerHTML = `
+                  <div class="alert alert-warning">
+                    <div class="font-bold">Empty question</div>
+                    <div>Please type a chemistry question (e.g., "What is the valency of Fe?" or "Balance: H2 + O2 → ?").</div>
+                  </div>`;
+                evt.preventDefault();
+                return;
+            }
+
+            if (!isChemistryQuestion(q)) {
+                target.innerHTML = `
+                  <div class="alert alert-error">
+                    <div class="font-bold">I can only answer chemistry-related questions.</div>
+                    <div class="mt-2">Try asking about atoms, molecules, reactions, elements, bonds, equilibrium, pH, titration, molarity, stoichiometry, etc.</div>
+                    <ul class="mt-3 list-disc ml-6 text-sm">
+                      <li>"What is the electron configuration of Fe?"</li>
+                      <li>"Balance the combustion of butane."</li>
+                      <li>"Explain acid-base titration and how to calculate molarity."</li>
+                    </ul>
+                  </div>`;
+                evt.preventDefault();
+                return;
+            }
+
+            // allowed: show the AI indicator (htmx will show #ai-loading) and continue
+            // leave the ai-response empty so the indicator is visible
+            target.innerHTML = '';
+            return;
+        }
+
+    } catch (e) {
+        console.error('Error in beforeRequest handler', e);
+    }
+});
+
+// Reset AI input after a successful request
+document.body.addEventListener('htmx:afterRequest', function(evt) {
+    if (evt.detail.target.id === 'ai-response' && evt.detail.successful) {
+        const input = document.getElementById('question-input');
+        if(input) {
+            input.value = '';
+        }
+    }
+});
+</script>
+
+{% endblock %}

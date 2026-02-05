@@ -1,0 +1,39 @@
+{% if reaction %}
+<div class="card bg-base-100 border">
+  <div class="card-body">
+    <div class="flex justify-between items-start mb-2">
+      <h3 class="card-title">{{ reaction.query|title }}</h3>
+      <div class="badge badge-outline">{{ reaction.category|title }}</div>
+    </div>
+    
+    <div class="bg-base-200 p-3 rounded font-mono text-sm mb-3">
+      {{ reaction.equation }}
+    </div>
+    
+    <p class="text-sm opacity-80 mb-2">{{ reaction.notes }}</p>
+    
+    <div class="flex gap-2">
+      {% if reaction.type %}
+      <span class="badge badge-sm 
+        {% if reaction.type == 'exothermic' %}badge-error{% endif %}
+        {% if reaction.type == 'endothermic' %}badge-info{% endif %}
+        {% if reaction.type == 'neutral' %}badge-ghost{% endif %}">
+        {{ reaction.type|title }}
+      </span>
+      {% endif %}
+      <span class="badge badge-sm badge-outline">{{ reaction.category|title }}</span>
+    </div>
+  </div>
+</div>
+{% else %}
+<div class="alert alert-warning">
+  <span>No reaction found for "{{ query }}". Try keywords like:</span>
+  <ul class="list-disc list-inside mt-2 text-sm">
+    <li><strong>combustion:</strong> methane, propane, ethanol</li>
+    <li><strong>acid-base:</strong> neutralization, sodium bicarbonate</li>
+    <li><strong>synthesis:</strong> formation, ammonia, water</li>
+    <li><strong>decomposition:</strong> hydrogen peroxide, calcium carbonate</li>
+    <li><strong>displacement:</strong> zinc copper, sodium water</li>
+  </ul>
+</div>
+{% endif %}

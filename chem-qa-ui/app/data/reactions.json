@@ -1,0 +1,696 @@
+[
+  {
+    "query": "sodium water",
+    "equation": "2 Na (s) + 2 H2O (l) → 2 NaOH (aq) + H2 (g)",
+    "notes": "Alkali metals react vigorously with water forming hydroxide and hydrogen gas.",
+    "category": "single displacement",
+    "type": "exothermic"
+  },
+  {
+    "query": "acid base neutralization",
+    "equation": "HCl (aq) + NaOH (aq) → NaCl (aq) + H2O (l)",
+    "notes": "Neutralization reaction producing salt and water.",
+    "category": "acid-base",
+    "type": "exothermic"
+  },
+  {
+    "query": "combustion methane",
+    "equation": "CH4 (g) + 2 O2 (g) → CO2 (g) + 2 H2O (l)",
+    "notes": "Complete combustion of methane produces carbon dioxide and water.",
+    "category": "combustion",
+    "type": "exothermic"
+  },
+  {
+    "query": "photosynthesis",
+    "equation": "6 CO2 (g) + 6 H2O (l) + light energy → C6H12O6 (aq) + 6 O2 (g)",
+    "notes": "Plants convert carbon dioxide and water into glucose using sunlight.",
+    "category": "synthesis",
+    "type": "endothermic"
+  },
+  {
+    "query": "decomposition hydrogen peroxide",
+    "equation": "2 H2O2 (aq) → 2 H2O (l) + O2 (g)",
+    "notes": "Hydrogen peroxide decomposes into water and oxygen, often catalyzed by MnO2.",
+    "category": "decomposition",
+    "type": "exothermic"
+  },
+  {
+    "query": "precipitation silver chloride",
+    "equation": "AgNO3 (aq) + NaCl (aq) → AgCl (s) + NaNO3 (aq)",
+    "notes": "Formation of white precipitate silver chloride.",
+    "category": "double displacement",
+    "type": "neutral"
+  },
+  {
+    "query": "zinc copper sulfate",
+    "equation": "Zn (s) + CuSO4 (aq) → ZnSO4 (aq) + Cu (s)",
+    "notes": "Zinc displaces copper from copper sulfate solution.",
+    "category": "single displacement",
+    "type": "exothermic"
+  },
+  {
+    "query": "combustion ethane",
+    "equation": "2 C2H6 (g) + 7 O2 (g) → 4 CO2 (g) + 6 H2O (l)",
+    "notes": "Complete combustion of ethane.",
+    "category": "combustion",
+    "type": "exothermic"
+  },
+  {
+    "query": "formation water",
+    "equation": "2 H2 (g) + O2 (g) → 2 H2O (l)",
+    "notes": "Synthesis of water from hydrogen and oxygen gases.",
+    "category": "synthesis",
+    "type": "exothermic"
+  },
+  {
+    "query": "decomposition calcium carbonate",
+    "equation": "CaCO3 (s) → CaO (s) + CO2 (g)",
+    "notes": "Thermal decomposition of limestone to produce lime and carbon dioxide.",
+    "category": "decomposition",
+    "type": "endothermic"
+  },
+  {
+    "query": "rusting iron",
+    "equation": "4 Fe (s) + 3 O2 (g) + 6 H2O (l) → 4 Fe(OH)3 (s)",
+    "notes": "Iron rusts in the presence of oxygen and water.",
+    "category": "oxidation",
+    "type": "exothermic"
+  },
+  {
+    "query": "cellular respiration",
+    "equation": "C6H12O6 (aq) + 6 O2 (g) → 6 CO2 (g) + 6 H2O (l) + ATP",
+    "notes": "Glucose is oxidized to produce energy in living cells.",
+    "category": "biochemical",
+    "type": "exothermic"
+  },
+  {
+    "query": "ammonia synthesis haber",
+    "equation": "N2 (g) + 3 H2 (g) ⇌ 2 NH3 (g)",
+    "notes": "Haber process for industrial ammonia production.",
+    "category": "industrial",
+    "type": "exothermic"
+  },
+  {
+    "query": "electrolysis water",
+    "equation": "2 H2O (l) → 2 H2 (g) + O2 (g)",
+    "notes": "Water is split into hydrogen and oxygen using electrical energy.",
+    "category": "decomposition",
+    "type": "endothermic"
+  },
+  {
+    "query": "calcium oxide water",
+    "equation": "CaO (s) + H2O (l) → Ca(OH)2 (aq)",
+    "notes": "Quick lime reacts with water to form slaked lime.",
+    "category": "synthesis",
+    "type": "exothermic"
+  },
+  {
+    "query": "combustion propane",
+    "equation": "C3H8 (g) + 5 O2 (g) → 3 CO2 (g) + 4 H2O (l)",
+    "notes": "Complete combustion of propane gas.",
+    "category": "combustion",
+    "type": "exothermic"
+  },
+  {
+    "query": "iron sulfuric acid",
+    "equation": "Fe (s) + H2SO4 (aq) → FeSO4 (aq) + H2 (g)",
+    "notes": "Iron reacts with sulfuric acid to produce hydrogen gas.",
+    "category": "single displacement",
+    "type": "exothermic"
+  },
+  {
+    "query": "baking soda vinegar",
+    "equation": "NaHCO3 (s) + CH3COOH (aq) → CH3COONa (aq) + H2O (l) + CO2 (g)",
+    "notes": "Baking soda reacts with acetic acid producing carbon dioxide.",
+    "category": "acid-base",
+    "type": "endothermic"
+  },
+  {
+    "query": "aluminum oxide formation",
+    "equation": "4 Al (s) + 3 O2 (g) → 2 Al2O3 (s)",
+    "notes": "Aluminum oxidizes to form aluminum oxide.",
+    "category": "oxidation",
+    "type": "exothermic"
+  },
+  {
+    "query": "magnesium hydrochloric acid",
+    "equation": "Mg (s) + 2 HCl (aq) → MgCl2 (aq) + H2 (g)",
+    "notes": "Magnesium reacts with hydrochloric acid producing hydrogen gas.",
+    "category": "single displacement",
+    "type": "exothermic"
+  },
+  {
+    "query": "potassium water",
+    "equation": "2 K (s) + 2 H2O (l) → 2 KOH (aq) + H2 (g)",
+    "notes": "Potassium reacts violently with water.",
+    "category": "single displacement",
+    "type": "exothermic"
+  },
+  {
+    "query": "calcium carbonate acid",
+    "equation": "CaCO3 (s) + 2 HCl (aq) → CaCl2 (aq) + H2O (l) + CO2 (g)",
+    "notes": "Limestone reacts with acid producing carbon dioxide.",
+    "category": "acid-base",
+    "type": "exothermic"
+  },
+  {
+    "query": "combustion glucose",
+    "equation": "C6H12O6 (s) + 6 O2 (g) → 6 CO2 (g) + 6 H2O (l)",
+    "notes": "Complete combustion of glucose.",
+    "category": "combustion",
+    "type": "exothermic"
+  },
+  {
+    "query": "formation sodium chloride",
+    "equation": "2 Na (s) + Cl2 (g) → 2 NaCl (s)",
+    "notes": "Sodium and chlorine react to form table salt.",
+    "category": "synthesis",
+    "type": "exothermic"
+  },
+  {
+    "query": "decomposition sodium bicarbonate",
+    "equation": "2 NaHCO3 (s) → Na2CO3 (s) + H2O (g) + CO2 (g)",
+    "notes": "Thermal decomposition of baking soda.",
+    "category": "decomposition",
+    "type": "endothermic"
+  },
+  {
+    "query": "silver nitrate copper",
+    "equation": "2 AgNO3 (aq) + Cu (s) → Cu(NO3)2 (aq) + 2 Ag (s)",
+    "notes": "Copper displaces silver from silver nitrate solution.",
+    "category": "single displacement",
+    "type": "exothermic"
+  },
+  {
+    "query": "precipitation barium sulfate",
+    "equation": "BaCl2 (aq) + Na2SO4 (aq) → BaSO4 (s) + 2 NaCl (aq)",
+    "notes": "Formation of white precipitate barium sulfate.",
+    "category": "double displacement",
+    "type": "neutral"
+  },
+  {
+    "query": "combustion acetylene",
+    "equation": "2 C2H2 (g) + 5 O2 (g) → 4 CO2 (g) + 2 H2O (l)",
+    "notes": "Combustion of acetylene produces very high temperatures.",
+    "category": "combustion",
+    "type": "exothermic"
+  },
+  {
+    "query": "lithium water",
+    "equation": "2 Li (s) + 2 H2O (l) → 2 LiOH (aq) + H2 (g)",
+    "notes": "Lithium reacts with water forming lithium hydroxide.",
+    "category": "single displacement",
+    "type": "exothermic"
+  },
+  {
+    "query": "formation ammonia",
+    "equation": "N2 (g) + 3 H2 (g) → 2 NH3 (g)",
+    "notes": "Direct synthesis of ammonia from nitrogen and hydrogen.",
+    "category": "synthesis",
+    "type": "exothermic"
+  },
+  {
+    "query": "decomposition potassium chlorate",
+    "equation": "2 KClO3 (s) → 2 KCl (s) + 3 O2 (g)",
+    "notes": "Thermal decomposition produces oxygen gas.",
+    "category": "decomposition",
+    "type": "endothermic"
+  },
+  {
+    "query": "copper oxide hydrogen",
+    "equation": "CuO (s) + H2 (g) → Cu (s) + H2O (g)",
+    "notes": "Hydrogen reduces copper oxide to metallic copper.",
+    "category": "reduction",
+    "type": "exothermic"
+  },
+  {
+    "query": "sulfuric acid sodium hydroxide",
+    "equation": "H2SO4 (aq) + 2 NaOH (aq) → Na2SO4 (aq) + 2 H2O (l)",
+    "notes": "Neutralization of sulfuric acid with sodium hydroxide.",
+    "category": "acid-base",
+    "type": "exothermic"
+  },
+  {
+    "query": "lead nitrate potassium iodide",
+    "equation": "Pb(NO3)2 (aq) + 2 KI (aq) → PbI2 (s) + 2 KNO3 (aq)",
+    "notes": "Formation of bright yellow lead iodide precipitate.",
+    "category": "double displacement",
+    "type": "neutral"
+  },
+  {
+    "query": "carbon monoxide oxygen",
+    "equation": "2 CO (g) + O2 (g) → 2 CO2 (g)",
+    "notes": "Carbon monoxide burns to form carbon dioxide.",
+    "category": "combustion",
+    "type": "exothermic"
+  },
+  {
+    "query": "formation calcium hydroxide",
+    "equation": "Ca (s) + 2 H2O (l) → Ca(OH)2 (aq) + H2 (g)",
+    "notes": "Calcium reacts slowly with water.",
+    "category": "single displacement",
+    "type": "exothermic"
+  },
+  {
+    "query": "decomposition mercury oxide",
+    "equation": "2 HgO (s) → 2 Hg (l) + O2 (g)",
+    "notes": "Red mercury oxide decomposes when heated.",
+    "category": "decomposition",
+    "type": "endothermic"
+  },
+  {
+    "query": "zinc hydrochloric acid",
+    "equation": "Zn (s) + 2 HCl (aq) → ZnCl2 (aq) + H2 (g)",
+    "notes": "Zinc reacts with hydrochloric acid producing hydrogen.",
+    "category": "single displacement",
+    "type": "exothermic"
+  },
+  {
+    "query": "formation carbon dioxide",
+    "equation": "C (s) + O2 (g) → CO2 (g)",
+    "notes": "Complete combustion of carbon.",
+    "category": "combustion",
+    "type": "exothermic"
+  },
+  {
+    "query": "precipitation calcium phosphate",
+    "equation": "3 CaCl2 (aq) + 2 Na3PO4 (aq) → Ca3(PO4)2 (s) + 6 NaCl (aq)",
+    "notes": "Formation of white calcium phosphate precipitate.",
+    "category": "double displacement",
+    "type": "neutral"
+  },
+  {
+    "query": "nitric acid ammonia",
+    "equation": "HNO3 (aq) + NH3 (aq) → NH4NO3 (aq)",
+    "notes": "Formation of ammonium nitrate fertilizer.",
+    "category": "acid-base",
+    "type": "exothermic"
+  },
+  {
+    "query": "decomposition ammonium chloride",
+    "equation": "NH4Cl (s) → NH3 (g) + HCl (g)",
+    "notes": "Thermal decomposition of ammonium chloride.",
+    "category": "decomposition",
+    "type": "endothermic"
+  },
+  {
+    "query": "iron chlorine",
+    "equation": "2 Fe (s) + 3 Cl2 (g) → 2 FeCl3 (s)",
+    "notes": "Iron reacts with chlorine to form iron(III) chloride.",
+    "category": "synthesis",
+    "type": "exothermic"
+  },
+  {
+    "query": "combustion ethanol",
+    "equation": "C2H5OH (l) + 3 O2 (g) → 2 CO2 (g) + 3 H2O (l)",
+    "notes": "Complete combustion of ethanol alcohol.",
+    "category": "combustion",
+    "type": "exothermic"
+  },
+  {
+    "query": "sulfur oxygen",
+    "equation": "S (s) + O2 (g) → SO2 (g)",
+    "notes": "Sulfur burns in oxygen to form sulfur dioxide.",
+    "category": "combustion",
+    "type": "exothermic"
+  },
+  {
+    "query": "aluminum hydrochloric acid",
+    "equation": "2 Al (s) + 6 HCl (aq) → 2 AlCl3 (aq) + 3 H2 (g)",
+    "notes": "Aluminum reacts with hydrochloric acid.",
+    "category": "single displacement",
+    "type": "exothermic"
+  },
+  {
+    "query": "formation hydrogen chloride",
+    "equation": "H2 (g) + Cl2 (g) → 2 HCl (g)",
+    "notes": "Direct synthesis of hydrogen chloride gas.",
+    "category": "synthesis",
+    "type": "exothermic"
+  },
+  {
+    "query": "precipitation copper hydroxide",
+    "equation": "CuSO4 (aq) + 2 NaOH (aq) → Cu(OH)2 (s) + Na2SO4 (aq)",
+    "notes": "Formation of blue copper hydroxide precipitate.",
+    "category": "double displacement",
+    "type": "neutral"
+  },
+  {
+    "query": "decomposition silver oxide",
+    "equation": "2 Ag2O (s) → 4 Ag (s) + O2 (g)",
+    "notes": "Silver oxide decomposes to silver metal and oxygen.",
+    "category": "decomposition",
+    "type": "endothermic"
+  },
+  {
+    "query": "phosphorus oxygen",
+    "equation": "4 P (s) + 5 O2 (g) → 2 P2O5 (s)",
+    "notes": "Phosphorus burns to form phosphorus pentoxide.",
+    "category": "combustion",
+    "type": "exothermic"
+  },
+  {
+    "query": "formation magnesium oxide",
+    "equation": "2 Mg (s) + O2 (g) → 2 MgO (s)",
+    "notes": "Magnesium burns with bright white light.",
+    "category": "oxidation",
+    "type": "exothermic"
+  },
+  {
+    "query": "carbonic acid decomposition",
+    "equation": "H2CO3 (aq) → H2O (l) + CO2 (g)",
+    "notes": "Carbonic acid is unstable and decomposes easily.",
+    "category": "decomposition",
+    "type": "endothermic"
+  },
+  {
+    "query": "copper sulfate iron",
+    "equation": "CuSO4 (aq) + Fe (s) → FeSO4 (aq) + Cu (s)",
+    "notes": "Iron displaces copper from copper sulfate.",
+    "category": "single displacement",
+    "type": "exothermic"
+  },
+  {
+    "query": "formation hydrogen bromide",
+    "equation": "H2 (g) + Br2 (l) → 2 HBr (g)",
+    "notes": "Direct synthesis of hydrogen bromide.",
+    "category": "synthesis",
+    "type": "exothermic"
+  },
+  {
+    "query": "precipitation iron hydroxide",
+    "equation": "FeCl3 (aq) + 3 NaOH (aq) → Fe(OH)3 (s) + 3 NaCl (aq)",
+    "notes": "Formation of reddish-brown iron hydroxide precipitate.",
+    "category": "double displacement",
+    "type": "neutral"
+  },
+  {
+    "query": "combustion butane",
+    "equation": "2 C4H10 (g) + 13 O2 (g) → 8 CO2 (g) + 10 H2O (l)",
+    "notes": "Complete combustion of butane gas.",
+    "category": "combustion",
+    "type": "exothermic"
+  },
+  {
+    "query": "sodium bicarbonate acid",
+    "equation": "NaHCO3 (s) + HCl (aq) → NaCl (aq) + H2O (l) + CO2 (g)",
+    "notes": "Baking soda neutralizes acid and produces CO2.",
+    "category": "acid-base",
+    "type": "exothermic"
+  },
+  {
+    "query": "formation nitrogen dioxide",
+    "equation": "2 NO (g) + O2 (g) → 2 NO2 (g)",
+    "notes": "Nitric oxide oxidizes to form nitrogen dioxide.",
+    "category": "oxidation",
+    "type": "exothermic"
+  },
+  {
+    "query": "displacement chlorine bromide",
+    "equation": "Cl2 (g) + 2 NaBr (aq) → 2 NaCl (aq) + Br2 (l)",
+    "notes": "Chlorine displaces bromine from bromide solution.",
+    "category": "single displacement",
+    "type": "exothermic"
+  },
+  {
+    "query": "decomposition hydrogen iodide",
+    "equation": "2 HI (g) → H2 (g) + I2 (g)",
+    "notes": "Hydrogen iodide decomposes at high temperature.",
+    "category": "decomposition",
+    "type": "endothermic"
+  },
+  {
+    "query": "formation sulfur trioxide",
+    "equation": "2 SO2 (g) + O2 (g) → 2 SO3 (g)",
+    "notes": "Sulfur dioxide oxidizes to sulfur trioxide.",
+    "category": "oxidation",
+    "type": "exothermic"
+  },
+  {
+    "query": "precipitation zinc hydroxide",
+    "equation": "ZnCl2 (aq) + 2 NaOH (aq) → Zn(OH)2 (s) + 2 NaCl (aq)",
+    "notes": "Formation of white zinc hydroxide precipitate.",
+    "category": "double displacement",
+    "type": "neutral"
+  },
+  {
+    "query": "calcium carbonate heat",
+    "equation": "CaCO3 (s) → CaO (s) + CO2 (g)",
+    "notes": "Thermal decomposition of limestone.",
+    "category": "decomposition",
+    "type": "endothermic"
+  },
+  {
+    "query": "formation hydrogen iodide",
+    "equation": "H2 (g) + I2 (g) → 2 HI (g)",
+    "notes": "Reversible synthesis of hydrogen iodide.",
+    "category": "synthesis",
+    "type": "slightly exothermic"
+  },
+  {
+    "query": "copper nitric acid",
+    "equation": "3 Cu (s) + 8 HNO3 (aq) → 3 Cu(NO3)2 (aq) + 2 NO (g) + 4 H2O (l)",
+    "notes": "Copper dissolves in concentrated nitric acid.",
+    "category": "single displacement",
+    "type": "exothermic"
+  },
+  {
+    "query": "formation carbon monoxide",
+    "equation": "2 C (s) + O2 (g) → 2 CO (g)",
+    "notes": "Incomplete combustion of carbon produces CO.",
+    "category": "combustion",
+    "type": "exothermic"
+  },
+  {
+    "query": "precipitation magnesium hydroxide",
+    "equation": "MgCl2 (aq) + 2 NaOH (aq) → Mg(OH)2 (s) + 2 NaCl (aq)",
+    "notes": "Formation of white magnesium hydroxide precipitate.",
+    "category": "double displacement",
+    "type": "neutral"
+  },
+  {
+    "query": "decomposition copper carbonate",
+    "equation": "CuCO3 (s) → CuO (s) + CO2 (g)",
+    "notes": "Green copper carbonate decomposes to black copper oxide.",
+    "category": "decomposition",
+    "type": "endothermic"
+  },
+  {
+    "query": "formation nitrogen monoxide",
+    "equation": "N2 (g) + O2 (g) → 2 NO (g)",
+    "notes": "High temperature reaction in car engines.",
+    "category": "synthesis",
+    "type": "endothermic"
+  },
+  {
+    "query": "displacement iodine chloride",
+    "equation": "Cl2 (g) + 2 NaI (aq) → 2 NaCl (aq) + I2 (s)",
+    "notes": "Chlorine displaces iodine from iodide solution.",
+    "category": "single displacement",
+    "type": "exothermic"
+  },
+  {
+    "query": "formation phosphoric acid",
+    "equation": "P2O5 (s) + 3 H2O (l) → 2 H3PO4 (aq)",
+    "notes": "Phosphorus pentoxide reacts with water.",
+    "category": "synthesis",
+    "type": "exothermic"
+  },
+  {
+    "query": "precipitation aluminum hydroxide",
+    "equation": "AlCl3 (aq) + 3 NaOH (aq) → Al(OH)3 (s) + 3 NaCl (aq)",
+    "notes": "Formation of white gelatinous aluminum hydroxide.",
+    "category": "double displacement",
+    "type": "neutral"
+  },
+  {
+    "query": "combustion benzene",
+    "equation": "2 C6H6 (l) + 15 O2 (g) → 12 CO2 (g) + 6 H2O (l)",
+    "notes": "Complete combustion of benzene.",
+    "category": "combustion",
+    "type": "exothermic"
+  },
+  {
+    "query": "formation sulfuric acid",
+    "equation": "SO3 (g) + H2O (l) → H2SO4 (aq)",
+    "notes": "Sulfur trioxide dissolves in water forming sulfuric acid.",
+    "category": "synthesis",
+    "type": "exothermic"
+  },
+  {
+    "query": "decomposition magnesium carbonate",
+    "equation": "MgCO3 (s) → MgO (s) + CO2 (g)",
+    "notes": "Thermal decomposition of magnesium carbonate.",
+    "category": "decomposition",
+    "type": "endothermic"
+  },
+  {
+    "query": "tin hydrochloric acid",
+    "equation": "Sn (s) + 2 HCl (aq) → SnCl2 (aq) + H2 (g)",
+    "notes": "Tin reacts with hydrochloric acid.",
+    "category": "single displacement",
+    "type": "exothermic"
+  },
+  {
+    "query": "formation nitric acid",
+    "equation": "3 NO2 (g) + H2O (l) → 2 HNO3 (aq) + NO (g)",
+    "notes": "Industrial production of nitric acid.",
+    "category": "synthesis",
+    "type": "exothermic"
+  },
+  {
+    "query": "precipitation chromium hydroxide",
+    "equation": "CrCl3 (aq) + 3 NaOH (aq) → Cr(OH)3 (s) + 3 NaCl (aq)",
+    "notes": "Formation of green chromium hydroxide precipitate.",
+    "category": "double displacement",
+    "type": "neutral"
+  },
+  {
+    "query": "combustion octane",
+    "equation": "2 C8H18 (l) + 25 O2 (g) → 16 CO2 (g) + 18 H2O (l)",
+    "notes": "Complete combustion of gasoline component octane.",
+    "category": "combustion",
+    "type": "exothermic"
+  },
+  {
+    "query": "formation hydrochloric acid",
+    "equation": "HCl (g) + H2O (l) → H3O+ (aq) + Cl- (aq)",
+    "notes": "Hydrogen chloride gas dissolves in water.",
+    "category": "acid-base",
+    "type": "exothermic"
+  },
+  {
+    "query": "decomposition lead carbonate",
+    "equation": "PbCO3 (s) → PbO (s) + CO2 (g)",
+    "notes": "Lead carbonate decomposes when heated.",
+    "category": "decomposition",
+    "type": "endothermic"
+  },
+  {
+    "query": "nickel hydrochloric acid",
+    "equation": "Ni (s) + 2 HCl (aq) → NiCl2 (aq) + H2 (g)",
+    "notes": "Nickel reacts slowly with hydrochloric acid.",
+    "category": "single displacement",
+    "type": "exothermic"
+  },
+  {
+    "query": "formation sodium hydroxide",
+    "equation": "Na2O (s) + H2O (l) → 2 NaOH (aq)",
+    "notes": "Sodium oxide reacts vigorously with water.",
+    "category": "synthesis",
+    "type": "exothermic"
+  },
+  {
+    "query": "precipitation cobalt hydroxide",
+    "equation": "CoCl2 (aq) + 2 NaOH (aq) → Co(OH)2 (s) + 2 NaCl (aq)",
+    "notes": "Formation of blue cobalt hydroxide precipitate.",
+    "category": "double displacement",
+    "type": "neutral"
+  },
+  {
+    "query": "combustion methanol",
+    "equation": "2 CH3OH (l) + 3 O2 (g) → 2 CO2 (g) + 4 H2O (l)",
+    "notes": "Complete combustion of methanol alcohol.",
+    "category": "combustion",
+    "type": "exothermic"
+  },
+  {
+    "query": "formation potassium hydroxide",
+    "equation": "K2O (s) + H2O (l) → 2 KOH (aq)",
+    "notes": "Potassium oxide reacts with water.",
+    "category": "synthesis",
+    "type": "exothermic"
+  },
+  {
+    "query": "decomposition zinc carbonate",
+    "equation": "ZnCO3 (s) → ZnO (s) + CO2 (g)",
+    "notes": "Thermal decomposition of zinc carbonate.",
+    "category": "decomposition",
+    "type": "endothermic"
+  },
+  {
+    "query": "lead nitric acid",
+    "equation": "3 Pb (s) + 8 HNO3 (aq) → 3 Pb(NO3)2 (aq) + 2 NO (g) + 4 H2O (l)",
+    "notes": "Lead dissolves in concentrated nitric acid.",
+    "category": "single displacement",
+    "type": "exothermic"
+  },
+  {
+    "query": "formation calcium oxide",
+    "equation": "2 Ca (s) + O2 (g) → 2 CaO (s)",
+    "notes": "Calcium burns in oxygen to form quicklime.",
+    "category": "oxidation",
+    "type": "exothermic"
+  },
+  {
+    "query": "precipitation manganese hydroxide",
+    "equation": "MnCl2 (aq) + 2 NaOH (aq) → Mn(OH)2 (s) + 2 NaCl (aq)",
+    "notes": "Formation of white manganese hydroxide precipitate.",
+    "category": "double displacement",
+    "type": "neutral"
+  },
+  {
+    "query": "combustion toluene",
+    "equation": "C7H8 (l) + 9 O2 (g) → 7 CO2 (g) + 4 H2O (l)",
+    "notes": "Complete combustion of toluene.",
+    "category": "combustion",
+    "type": "exothermic"
+  },
+  {
+    "query": "formation lithium hydroxide",
+    "equation": "Li2O (s) + H2O (l) → 2 LiOH (aq)",
+    "notes": "Lithium oxide reacts with water.",
+    "category": "synthesis",
+    "type": "exothermic"
+  },
+  {
+    "query": "decomposition iron carbonate",
+    "equation": "FeCO3 (s) → FeO (s) + CO2 (g)",
+    "notes": "Iron carbonate decomposes when heated.",
+    "category": "decomposition",
+    "type": "endothermic"
+  },
+  {
+    "query": "cadmium hydrochloric acid",
+    "equation": "Cd (s) + 2 HCl (aq) → CdCl2 (aq) + H2 (g)",
+    "notes": "Cadmium reacts with hydrochloric acid.",
+    "category": "single displacement",
+    "type": "exothermic"
+  },
+  {
+    "query": "formation barium oxide",
+    "equation": "2 Ba (s) + O2 (g) → 2 BaO (s)",
+    "notes": "Barium burns in oxygen with green flame.",
+    "category": "oxidation",
+    "type": "exothermic"
+  },
+  {
+    "query": "precipitation nickel hydroxide",
+    "equation": "NiCl2 (aq) + 2 NaOH (aq) → Ni(OH)2 (s) + 2 NaCl (aq)",
+    "notes": "Formation of green nickel hydroxide precipitate.",
+    "category": "double displacement",
+    "type": "neutral"
+  },
+  {
+    "query": "fermentation glucose",
+    "equation": "C6H12O6 (aq) → 2 C2H5OH (aq) + 2 CO2 (g)",
+    "notes": "Alcoholic fermentation by yeast enzymes.",
+    "category": "biochemical",
+    "type": "exothermic"
+  },
+  {
+    "query": "saponification",
+    "equation": "C17H35COONa + 3 NaOH → C3H8O3 + 3 C17H35COONa",
+    "notes": "Fat reacts with sodium hydroxide to make soap.",
+    "category": "organic",
+    "type": "exothermic"
+  },
+  {
+    "query": "esterification",
+    "equation": "CH3COOH + C2H5OH ⇌ CH3COOC2H5 + H2O",
+    "notes": "Formation of ethyl acetate ester from acid and alcohol.",
+    "category": "organic",
+    "type": "neutral"
+  }
+]
+

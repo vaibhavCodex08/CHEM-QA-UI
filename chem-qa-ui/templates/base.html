@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>CHEMCORE - Chemistry Q&A</title>
+    <!-- Tailwind CSS + DaisyUI via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@4.12.10/dist/full.min.css" rel="stylesheet" type="text/css" />
+    <!-- HTMX -->
+    <script src="https://unpkg.com/htmx.org@1.9.10"></script>
+  </head>
+  <body class="bg-base-200 min-h-screen">
+    <div class="navbar bg-base-100 shadow">
+      <div class="flex-1">
+        <a class="btn btn-ghost normal-case text-xl" href="/">🏠 Home</a>
+      </div>
+      <div class="flex-none">
+        <a href="/docs" class="btn btn-sm btn-outline">API Docs</a>
+      </div>
+    </div>
+    <main class="container mx-auto p-4">
+      {% block content %}{% endblock %}
+    </main>
+    <footer class="footer footer-center p-4 bg-base-100 text-base-content">
+      <aside>
+        <p>Built with FastAPI, Tailwind, DaisyUI, HTMX</p>
+      </aside>
+    </footer>
+
+<style>
+/* Add to your base template */
+.element-image {
+  transition: opacity 0.3s ease;
+}
+
+.element-image.loading {
+  opacity: 0.5;
+}
+
+.image-placeholder {
+  background: linear-gradient(135deg, #f3f4f6, #e5e7eb);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #6b7280;
+  font-size: 0.875rem;
+}
+</style>
+
+<script>
+// Enhanced duplicate prevention with request tracking
+let activeRequests = new Set();
+let lastRequestTime = {};
+
+// Prevent duplicate submissions with enhanced tracking
+document.body.addEventListener('htmx:beforeSend', function(evt) {
+    const form = evt.target.closest('form');
+    if (form && form.hasAttribute('hx-post')) {
+        const endpoint = form.getAttribute('hx-post');
+        const now = Date.now();
+        
+        // Check if same endpoint was recently called
+        if (lastRequestTime[endpoint] && (now - lastRequestTime[endpoint]) < 2000) {
+            console.log('🚫 Blocking duplicate request to:', endpoint);
+            evt.preventDefault();
+            return false;
+        }
+        
+        // Track this request
+        lastRequestTime[endpoint] = now;
+        activeRequests.add(endpoint);
+        
+        // Disable submit button
+        const submitBtn = form.querySelector('button[type="submit"]');
+        if (submitBtn) {
+            submitBtn.disabled = true;
+            submitBtn.setAttribute('data-original-text', submitBtn.textContent);
+            submitBtn.innerHTML = '<span class="loading loading-spinner loading-sm"></span> Processing...';
+            submitBtn.classList.add('loading');
+        }
+        
+        console.log('✅ Starting request to:', endpoint);
+    }
+});
+
+// Clean up after request completion
+document.body.addEventListener('htmx:afterSwap', function(evt) {
+    const form = evt.target.closest('form');
+    if (form && form.hasAttribute('hx-post')) {
+        const endpoint = form.getAttribute('hx-post');
+        
+        // Remove from active requests
+        activeRequests.delete(endpoint);
+        
+        // Re-enable submit button after delay
+        setTimeout(() => {
+            const submitBtn = form.querySelector('button[type="submit"]');
+            if (submitBtn) {
+                submitBtn.disabled = false;
+                const originalText = submitBtn.getAttribute('data-original-text');
+                submitBtn.textContent = originalText || 'Submit';
+                submitBtn.classList.remove('loading');
+            }
+        }, 1000);
+        
+        console.log('✅ Request completed:', endpoint);
+    }
+});
+
+// Handle errors
+document.body.addEventListener('htmx:responseError', function(evt) {
+    const form = evt.target.closest('form');
+    if (form && form.hasAttribute('hx-post')) {
+        const endpoint = form.getAttribute('hx-post');
+        activeRequests.delete(endpoint);
+        
+        const submitBtn = form.querySelector('button[type="submit"]');
+        if (submitBtn) {
+            submitBtn.disabled = false;
+            const originalText = submitBtn.getAttribute('data-original-text');
+            submitBtn.textContent = originalText || 'Submit';
+            submitBtn.classList.remove('loading');
+        }
+        
+        console.log('❌ Request error:', endpoint);
+    }
+});
+
+// Clear response containers before new requests
+document.body.addEventListener('htmx:beforeRequest', function(evt) {
+    const target = evt.detail.target;
+    if (target && target.id && target.id.includes('result-container')) {
+        target.innerHTML = '<div class="flex items-center justify-center p-4"><span class="loading loading-spinner loading-md"></span><span class="ml-2">Processing...</span></div>';
+    }
+});
+</script>
+
+  </body>
+</html>

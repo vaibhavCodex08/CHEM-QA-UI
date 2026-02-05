@@ -1,0 +1,36 @@
+<div class="card bg-base-100 border">
+  <div class="card-body">
+    <h3 class="card-title">Bond Analysis</h3>
+    
+    <div class="grid grid-cols-2 gap-4 mb-3">
+      <div>
+        <p class="font-bold">{{ element1 }} ({{ e1.name if e1 else "Unknown" }})</p>
+        {% if e1 %}
+        <p class="text-xs">Category: {{ e1.category or "—" }}</p>
+        <p class="text-xs">Electronegativity: {{ e1.electronegativity_pauling or "—" }}</p>
+        {% endif %}
+      </div>
+      <div>
+        <p class="font-bold">{{ element2 }} ({{ e2.name if e2 else "Unknown" }})</p>
+        {% if e2 %}
+        <p class="text-xs">Category: {{ e2.category or "—" }}</p>
+        <p class="text-xs">Electronegativity: {{ e2.electronegativity_pauling or "—" }}</p>
+        {% endif %}
+      </div>
+    </div>
+    
+    <div class="alert alert-success">
+      <span class="font-bold">Bond Type:</span> 
+      <span class="badge badge-lg badge-outline ml-2">{{ type.title() }}</span>
+    </div>
+    
+    {% if en_diff %}
+    <div class="stat bg-base-200 rounded p-2 mb-2">
+      <div class="stat-title">Electronegativity Difference</div>
+      <div class="stat-value text-lg">{{ "%.2f"|format(en_diff) }}</div>
+    </div>
+    {% endif %}
+    
+    <p class="text-sm opacity-70">{{ rationale }}</p>
+  </div>
+</div>

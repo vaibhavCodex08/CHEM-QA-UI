@@ -1,0 +1,34 @@
+{% if e %}
+<div class="card bg-base-100 border">
+  <div class="card-body">
+    <h3 class="card-title">Valency for {{ e.symbol }} ({{ e.name }})</h3>
+    
+    {% if oxidation_states %}
+    <div class="alert alert-info mb-3">
+      <span class="font-bold">Known Oxidation States:</span> {{ oxidation_states }}
+    </div>
+    {% endif %}
+    
+    <p><span class="font-bold">Common Valencies:</span> 
+    {% if vals %}
+      {% for val in vals %}
+        <span class="badge badge-primary">{{ val }}</span>
+        {% if not loop.last %} {% endif %}
+      {% endfor %}
+    {% else %}
+      <span class="badge badge-ghost">Variable</span>
+    {% endif %}
+    </p>
+    
+    <p class="text-sm opacity-70 mt-2">{{ notes }}</p>
+    
+    {% if e.category %}
+    <p class="text-xs mt-2"><span class="font-bold">Category:</span> {{ e.category }}</p>
+    {% endif %}
+  </div>
+</div>
+{% else %}
+<div class="alert alert-error">
+  <span>{{ notes }}</span>
+</div>
+{% endif %}

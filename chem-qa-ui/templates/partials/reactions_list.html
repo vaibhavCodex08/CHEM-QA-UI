@@ -1,0 +1,32 @@
+{% if reactions %}
+<div class="space-y-4">
+  {% for reaction in reactions %}
+  <div class="card bg-base-100 border">
+    <div class="card-body p-4">
+      <div class="flex justify-between items-start mb-2">
+        <h4 class="font-bold">{{ reaction.query|title }}</h4>
+        <span class="badge badge-outline">{{ reaction.category|title }}</span>
+      </div>
+      
+      <div class="bg-base-200 p-2 rounded font-mono text-xs mb-2">
+        {{ reaction.equation }}
+      </div>
+      
+      <p class="text-sm opacity-70">{{ reaction.notes[:100] }}...</p>
+      
+      {% if reaction.type %}
+      <span class="badge badge-xs mt-2 
+        {% if reaction.type == 'exothermic' %}badge-error{% endif %}
+        {% if reaction.type == 'endothermic' %}badge-info{% endif %}">
+        {{ reaction.type|title }}
+      </span>
+      {% endif %}
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% else %}
+<div class="alert alert-info">
+  <span>No reactions found for "{{ query }}". Try broader terms like "acid", "metal", or "combustion".</span>
+</div>
+{% endif %}

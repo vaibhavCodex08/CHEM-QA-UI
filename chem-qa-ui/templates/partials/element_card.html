@@ -1,0 +1,278 @@
+{% if e %}
+<div class="alert alert-success mb-4">
+  <span>Found element {{ e.symbol }} — {{ e.name }}</span>
+</div>
+
+<!-- Remove debug info for production -->
+<!-- 
+<div class="alert alert-info mb-4">
+  <strong>DEBUG INFO:</strong><br>
+  Has image: {{ "Yes" if e.image else "No" }}<br>
+  {% if e.image %}
+    Image object: {{ e.image }}<br>
+    {% if e.image.url %}Image URL: {{ e.image.url }}<br>{% endif %}
+  {% endif %}
+  Has spectral_img: {{ "Yes" if e.spectral_img else "No" }}<br>
+  {% if e.spectral_img %}Spectral URL: {{ e.spectral_img }}<br>{% endif %}
+</div>
+-->
+
+<!-- Fixed Image Display Section -->
+{% if e.image and e.image.url %}
+<div class="card bg-base-100 border mb-4">
+  <div class="card-body">
+    <h4 class="font-bold text-sm mb-3 flex items-center">
+      🔬 Element Sample
+    </h4>
+    <div class="w-full">
+      <img 
+        src="{{ e.image.url }}" 
+        alt="{{ e.name }} element sample" 
+        class="w-full max-w-full h-auto max-h-64 object-contain rounded border"
+        style="display: block; margin: 0 auto;"
+        onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+      />
+      <div class="alert alert-warning mt-3" style="display:none;">
+        <span class="text-sm">Image could not be loaded</span>
+      </div>
+    </div>
+    {% if e.image.attribution %}
+    <p class="text-xs text-gray-500 mt-3">Source: {{ e.image.attribution }}</p>
+    {% endif %}
+  </div>
+</div>
+{% endif %}
+
+<!-- Spectral Image Section -->
+{% if e.spectral_img %}
+<div class="card bg-base-100 border mb-4">
+  <div class="card-body">
+    <h4 class="font-bold text-sm mb-3 flex items-center">
+      🌈 Emission Spectrum
+    </h4>
+    <div class="w-full bg-black p-2 rounded">
+      <img 
+        src="{{ e.spectral_img }}" 
+        alt="{{ e.name }} emission spectrum" 
+        class="w-full h-auto max-h-32 object-contain"
+        style="display: block; margin: 0 auto;"
+        onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+      />
+      <div class="text-white text-center text-sm mt-2" style="display:none;">
+        Spectrum not available
+      </div>
+    </div>
+  </div>
+</div>
+{% endif %}
+
+<!-- Bohr Model Links -->
+{% if e.bohr_model_image or e.bohr_model_3d %}
+<div class="card bg-base-100 border mb-4">
+  <div class="card-body">
+    <h4 class="font-bold text-sm mb-3">⚛️ Atomic Models</h4>
+    <div class="flex flex-wrap gap-2">
+      {% if e.bohr_model_image %}
+      <a href="{{ e.bohr_model_image }}" target="_blank" class="btn btn-outline btn-sm">
+        📐 2D Bohr Model
+      </a>
+      {% endif %}
+      {% if e.bohr_model_3d %}
+      <a href="{{ e.bohr_model_3d }}" target="_blank" class="btn btn-outline btn-sm">
+        🎮 3D Model
+      </a>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endif %}
+
+<!-- CPK Color -->
+{% if e.cpk_hex %}
+<div class="card bg-base-100 border mb-4">
+  <div class="card-body">
+    <h4 class="font-bold text-sm mb-3">🎨 CPK Color</h4>
+    <div class="flex items-center gap-3">
+      <div 
+        class="w-10 h-10 rounded-full border-2 border-gray-300 shadow-sm" 
+        style="background-color: {{ e.cpk_hex }};"
+      ></div>
+      <div>
+        <p class="font-mono text-sm font-semibold">{{ e.cpk_hex }}</p>
+        <p class="text-xs text-gray-500">Used in molecular models</p>
+      </div>
+    </div>
+  </div>
+</div>
+{% endif %}
+
+<!-- Basic Properties -->
+<div class="stats stats-vertical lg:stats-horizontal shadow mb-4 w-full">
+  <div class="stat">
+    <div class="stat-title">Atomic Number</div>
+    <div class="stat-value text-primary">{{ e.number }}</div>
+  </div>
+  <div class="stat">
+    <div class="stat-title">Atomic Mass</div>
+    <div class="stat-value text-secondary text-lg">
+      {{ "%.3f"|format(e.atomic_mass) if e.atomic_mass else "—" }}
+    </div>
+  </div>
+  <div class="stat">
+    <div class="stat-title">Category</div>
+    <div class="stat-value text-accent text-base">{{ e.category or "—" }}</div>
+  </div>
+</div>
+
+<!-- Physical Properties -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-4">
+  <div class="card bg-blue-50 border border-blue-200">
+    <div class="card-body p-3">
+      <div class="flex items-center gap-2 mb-1">
+        <span class="text-blue-600">🌡️</span>
+        <h4 class="font-bold text-sm">Phase</h4>
+      </div>
+      <p class="text-blue-800 text-sm">{{ e.phase or "Unknown" }}</p>
+    </div>
+  </div>
+  
+  <div class="card bg-green-50 border border-green-200">
+    <div class="card-body p-3">
+      <div class="flex items-center gap-2 mb-1">
+        <span class="text-green-600">📍</span>
+        <h4 class="font-bold text-sm">Position</h4>
+      </div>
+      <p class="text-green-800 text-sm">
+        Group {{ e.group or "?" }} / Period {{ e.period or "?" }}
+      </p>
+    </div>
+  </div>
+  
+  <div class="card bg-red-50 border border-red-200">
+    <div class="card-body p-3">
+      <div class="flex items-center gap-2 mb-1">
+        <span class="text-red-600">🔥</span>
+        <h4 class="font-bold text-sm">Melting Point</h4>
+      </div>
+      <p class="text-red-800 text-sm">
+        {{ "%.0f K"|format(e.melt) if e.melt else "Unknown" }}
+      </p>
+    </div>
+  </div>
+  
+  <div class="card bg-purple-50 border border-purple-200">
+    <div class="card-body p-3">
+      <div class="flex items-center gap-2 mb-1">
+        <span class="text-purple-600">💨</span>
+        <h4 class="font-bold text-sm">Boiling Point</h4>
+      </div>
+      <p class="text-purple-800 text-sm">
+        {{ "%.0f K"|format(e.boil) if e.boil else "Unknown" }}
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- Chemical Properties -->
+{% if e.electronegativity_pauling or e.electron_configuration %}
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-3 mb-4">
+  {% if e.electronegativity_pauling %}
+  <div class="card bg-base-100 border">
+    <div class="card-body p-3">
+      <h4 class="font-bold text-sm mb-1">⚡ Electronegativity</h4>
+      <p class="text-lg font-semibold">{{ e.electronegativity_pauling }}</p>
+      <p class="text-xs text-gray-500">Pauling scale</p>
+    </div>
+  </div>
+  {% endif %}
+  
+  {% if e.electron_configuration %}
+  <div class="card bg-base-100 border">
+    <div class="card-body p-3">
+      <h4 class="font-bold text-sm mb-1">🔗 Electron Configuration</h4>
+      <p class="text-sm font-mono">{{ e.electron_configuration }}</p>
+    </div>
+  </div>
+  {% endif %}
+</div>
+{% endif %}
+
+<!-- Additional Information -->
+{% if e.appearance %}
+<div class="alert alert-info mb-4">
+  <span class="text-lg">👁️</span>
+  <div>
+    <div class="font-bold">Appearance</div>
+    <div class="text-sm">{{ e.appearance }}</div>
+  </div>
+</div>
+{% endif %}
+
+{% if e.discovered_by %}
+<div class="alert alert-success mb-4">
+  <span class="text-lg">🔬</span>
+  <div>
+    <div class="font-bold">Discovered By</div>
+    <div class="text-sm">{{ e.discovered_by }}</div>
+  </div>
+</div>
+{% endif %}
+
+{% if e.summary %}
+<div class="card bg-base-200 mb-4">
+  <div class="card-body">
+    <h4 class="card-title text-base mb-3">📖 Summary</h4>
+    <p class="text-sm leading-relaxed">
+      {{ e.summary[:400] }}{% if e.summary|length > 400 %}...{% endif %}
+    </p>
+    {% if e.source %}
+    <div class="card-actions justify-end mt-3">
+      <a href="{{ e.source }}" target="_blank" class="btn btn-outline btn-sm">
+        📚 Read More
+      </a>
+    </div>
+    {% endif %}
+  </div>
+</div>
+{% endif %}
+
+<!-- UPDATED: Gemini AI Button with Request Limiting -->
+<div class="card bg-gradient-to-r from-purple-50 to-indigo-50 border border-purple-200 mb-4">
+  <div class="card-body">
+    <h4 class="font-bold text-sm mb-3 flex items-center gap-2 text-purple-700">
+      🔮 AI-Powered Analysis
+      <span class="badge badge-success badge-xs">FREE</span>
+    </h4>
+    <p class="text-xs text-purple-600 mb-3">Get detailed insights about {{ e.name }} from Google's Gemini AI</p>
+    
+    <!-- ENHANCED BUTTON with multiple protection layers -->
+    <button 
+      class="btn btn-outline btn-primary btn-sm"
+      hx-get="/ai/gemini-element"
+      hx-target="#gemini-explanation-{{ e.symbol }}"
+      hx-vals='js:{symbol: "{{ e.symbol }}"}'
+      hx-disabled-elt="this"
+      hx-indicator="#loading-{{ e.symbol }}"
+      hx-sync="this:drop"
+      data-loading-disable
+      data-loading-aria-busy
+      onclick="this.disabled=true"
+    >
+      <span class="button-text">🔮 Ask Gemini About {{ e.symbol }}</span>
+      <span id="loading-{{ e.symbol }}" class="loading loading-spinner loading-xs htmx-indicator" style="display:none;"></span>
+    </button>
+  </div>
+</div>
+
+<!-- Gemini Response Container -->
+<div id="gemini-explanation-{{ e.symbol }}"></div>
+
+{% else %}
+<div class="alert alert-error">
+  <span class="text-lg">❌</span>
+  <div>
+    <div class="font-bold">Element Not Found</div>
+    <div class="text-sm">No element found with symbol "{{ symbol }}"</div>
+  </div>
+</div>
+{% endif %}

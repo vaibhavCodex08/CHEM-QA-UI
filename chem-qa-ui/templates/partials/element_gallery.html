@@ -1,0 +1,66 @@
+{% if e %}
+<div class="modal-box max-w-4xl">
+  <h3 class="font-bold text-lg mb-4">{{ e.name }} ({{ e.symbol }}) - Image Gallery</h3>
+  
+  <!-- Main Image -->
+  {% if e.image and e.image.url %}
+  <div class="mb-6">
+    <h4 class="font-semibold mb-2">Element Photograph</h4>
+    <img 
+      src="{{ e.image.url }}" 
+      alt="{{ e.name }} element" 
+      class="w-full max-h-64 object-contain rounded border"
+      onerror="this.style.display='none'"
+    />
+    {% if e.image.attribution %}
+    <p class="text-xs opacity-60 mt-1">Source: {{ e.image.attribution }}</p>
+    {% endif %}
+  </div>
+  {% endif %}
+
+  <!-- Spectral Image -->
+  {% if e.spectral_img %}
+  <div class="mb-6">
+    <h4 class="font-semibold mb-2">Emission Spectrum</h4>
+    <img 
+      src="{{ e.spectral_img }}" 
+      alt="{{ e.name }} emission spectrum" 
+      class="w-full max-h-32 object-contain rounded border bg-black"
+      onerror="this.style.display='none'"
+    />
+    <p class="text-xs opacity-60 mt-1">Characteristic emission spectrum lines</p>
+  </div>
+  {% endif %}
+
+  <!-- Model Links -->
+  {% if e.bohr_model_image or e.bohr_model_3d %}
+  <div class="mb-6">
+    <h4 class="font-semibold mb-2">Atomic Models</h4>
+    <div class="flex gap-3">
+      {% if e.bohr_model_image %}
+      <a href="{{ e.bohr_model_image }}" target="_blank" class="btn btn-outline">
+        🔗 View 2D Bohr Model
+      </a>
+      {% endif %}
+      {% if e.bohr_model_3d %}
+      <a href="{{ e.bohr_model_3d }}" target="_blank" class="btn btn-outline">
+        🔗 View 3D Model
+      </a>
+      {% endif %}
+    </div>
+  </div>
+  {% endif %}
+
+  <div class="modal-action">
+    <button class="btn" onclick="this.closest('.modal').close()">Close</button>
+  </div>
+</div>
+{% else %}
+<div class="modal-box">
+  <h3 class="font-bold text-lg">Element not found</h3>
+  <p>No images available for "{{ symbol }}"</p>
+  <div class="modal-action">
+    <button class="btn" onclick="this.closest('.modal').close()">Close</button>
+  </div>
+</div>
+{% endif %}
